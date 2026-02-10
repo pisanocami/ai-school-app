@@ -1,0 +1,16 @@
+run = "node server.js"
+entrypoint = "server.js"
+
+[nix]
+channel = "stable-24_05"
+
+[nix.packages]
+nodejs = "pkgs.nodejs_20"
+
+[deployment]
+run = ["sh", "-c", "node server.js"]
+build = ["sh", "-c", "npm install && npm run build"]
+
+[[ports]]
+localPort = 3000
+externalPort = 80
